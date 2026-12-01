@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/*
+  VOICE   cinematic, confident, quiet
+  IDEA    a film reel / editing timeline — frames, timecode, cuts
+  PICTURE live wall of Harnoor's own frames scrolling like film strips
+  COLOUR  deep black, white, electric blue accent, faint violet glow
+  TYPE    Archivo (wide display) + Inter
+*/
+
+@theme {
+  --color-ink: #050507;
+  --color-panel: #0d0d12;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-blue: #2f7bff;
+  --color-violet: #7c5cff;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: var(--color-ink);
+}
+body {
+  background: var(--color-ink);
+  color: #f4f4f6;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-blue);
+  color: white;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.glass {
+  background: rgba(18, 18, 26, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* vertical film-strip scroll in the hero */
+@keyframes reel-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes reel-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+.reel-up { animation: reel-up 60s linear infinite; }
+.reel-down { animation: reel-down 70s linear infinite; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 40s linear infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reel-up, .reel-down, .marquee { animation: none; }
+}
