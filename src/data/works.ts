@@ -32,6 +32,29 @@ export const categories: Category[] = [
 ];
 
 export const works: Work[] = [
+  // ── Boot by Warraich ──
+  {
+    id: "1Yc2bZtzRsXb_BxbtY4V3K_rKFQbf0R9M",
+    title: "Boot by Warraich — Part 1",
+    category: "Brand Ads",
+    note: "Boot by Warraich, part 1.",
+    folder: "Boot_by_Warraich",
+    file: "Part 1",
+    ratio: "9:16",
+    date: "Dec 2026",
+    featured: true,
+  },
+  {
+    id: "1IZjfBxzwHt9Wz_tXX1kUlPN2-luTbAkl",
+    title: "Boot by Warraich — Part 2",
+    category: "Brand Ads",
+    note: "Boot by Warraich, part 2.",
+    folder: "Boot_by_Warraich",
+    file: "Part 2",
+    ratio: "9:16",
+    date: "Dec 2026",
+  },
+
   // ── Advertisments ──
   {
     id: "19CjhbmBWBZKM6XhVxY71GAITlPu26UEl",
